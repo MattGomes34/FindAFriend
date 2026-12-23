@@ -1,3 +1,7 @@
 node_modules/
 build/
 .env
+.agents/
+.claude/
+.cursor/
+.devin/
