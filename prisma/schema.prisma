@@ -1,0 +1,61 @@
+
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PetAge {
+  PUPPY
+  ADULT
+  SENIOR
+}
+
+enum PetSize {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum PetIndependence {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Org {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String
+  address      String
+  city         String
+  state        String
+  whatsapp     String
+  createdAt    DateTime @default(now())
+
+  pets Pet[]
+
+  @@map("orgs")
+}
+
+model Pet {
+  id                String          @id @default(uuid()) @db.Uuid
+  name              String
+  description       String
+  age               PetAge
+  size              PetSize
+  energyLevel       Int
+  independenceLevel PetIndependence
+  environment       String
+  available         Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+
+  orgId String @db.Uuid
+  org   Org    @relation(fields: [orgId], references: [id])
+
+  @@map("pets")
+}
