@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
 
 export async function petsRoutes(app: FastifyInstance) {
-  // Cadastro de pet (somente ORG autenticada)
+
   app.post('/', {
     onRequest: [app.authenticate],
   }, async (request, reply) => {
@@ -33,7 +33,7 @@ export async function petsRoutes(app: FastifyInstance) {
     return reply.status(201).send(pet)
   })
 
-  // Listagem de pets disponíveis por cidade
+
   app.get('/', async (request, reply) => {
     const schema = z.object({
       city: z.string().min(1),
@@ -78,7 +78,7 @@ export async function petsRoutes(app: FastifyInstance) {
     return reply.send(pets)
   })
 
-  // Detalhes de um pet
+
   app.get('/:id', async (request, reply) => {
     const schema = z.object({
       id: z.string().uuid(),

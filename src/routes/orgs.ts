@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs'
 import { prisma } from '../lib/prisma.js'
 
 export async function orgsRoutes(app: FastifyInstance) {
-  // Cadastro de ORG
+
   app.post('/register', async (request, reply) => {
     const schema = z.object({
       name: z.string().min(2),
@@ -55,7 +55,7 @@ export async function orgsRoutes(app: FastifyInstance) {
     })
   })
 
-  // Login de ORG
+
   app.post('/login', async (request, reply) => {
     const schema = z.object({
       email: z.string().email(),
